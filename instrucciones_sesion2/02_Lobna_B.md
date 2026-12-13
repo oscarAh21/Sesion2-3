@@ -5,7 +5,7 @@
 | Rama local | `feat/unificar-busqueda` |
 | Tarea | Eliminar la búsqueda por nombre exacto, limpiar la pestaña Catálogo (sin botón ni mensajes residuales) y mantener únicamente el filtro por nombre parcial |
 | Revisor de tu PR | **Oscar A** |
-| PR que revisas tú | El de **Raghad C** (`feat/partidas-logica`) |
+| PR que revisas tú | El de **Raghad C** (`feat/valoracion-estrellas`) |
 
 > [!CAUTION]
 > **NO subas la carpeta `entregas_sesion2/` a GitHub.** Si la tienes dentro del repositorio, añádela al exclude local con
@@ -34,7 +34,7 @@ git checkout main && git pull && git checkout -b feat/unificar-busqueda
 | `2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/presentacion/CatalogoPanel.java` | Editar líneas | Quitar panel de búsqueda, botón *Ver catálogo completo* y método `buscarPorNombreExacto` |
 
 > [!TIP]
-> `CatalogoPanel.java` también lo edita **Oscar A** (solo 1 línea en `mostrarDetalleSeleccionado`). No toques esa línea: así ambos PR se fusionan sin conflictos.
+> `CatalogoPanel.java` también lo edita **Raghad C** (solo 1 línea en `mostrarDetalleSeleccionado`). No toques esa línea: así ambos PR se fusionan sin conflictos.
 
 ## 3. Cambios quirúrgicos paso a paso (línea a línea)
 
@@ -268,4 +268,4 @@ Comprueba en el segundo `git status` que **solo** aparecen tus archivos en verde
 1. En GitHub: **Compare & pull request** → base `main` ← compare `feat/unificar-busqueda`.
 2. Título: `feat: unificar búsqueda por nombre y limpiar pestaña Catálogo`.
 3. **Reviewers → Oscar A.**
-4. Tu revisión pendiente: el PR de **Raghad C** (`feat/partidas-logica`). Comprueba que existen `EstadoPartida`, la restricción por juego (no global), la restricción por estado del juego (`Dañado` / `Prestado`), el ID automático y la persistencia compatible en `CsvPartidaRepositorio`.
+4. Tu revisión pendiente: el PR de **Raghad C** (`feat/valoracion-estrellas`). Comprueba que la valoración se muestra en estrellas enteras (`★★★☆☆`) en tabla, detalle y desplegable, manteniendo la validación estricta 1-5.

@@ -227,4 +227,4 @@ Comprueba en el segundo `git status` que **solo** aparecen tus archivos en verde
 1. En GitHub: **Compare & pull request** → base `main` ← compare `docs/acuerdos-y-adr-v2`.
 2. Título: `docs: acuerdos v2 y ADR-001 de partidas con estado`.
 3. **Reviewers → Raghad C.**
-4. Tu revisión pendiente: el PR de **Younes E** (`feat/partidas-consola`). Comprueba que la interfaz unificada no pide ID ni ganador al iniciar, pide el ganador solo al terminar y compila tras el merge de Raghad.
+4. Tu revisión pendiente: el PR de **Younes E** (`feat/partidas-consola`). Comprueba que la interfaz unificada no pide ID ni ganador al iniciar, pide el ganador solo al terminar y compila tras el merge de **Oscar A**.

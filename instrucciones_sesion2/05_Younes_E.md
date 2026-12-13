@@ -5,10 +5,10 @@
 | Rama local | `feat/partidas-consola` |
 | Tarea | Unificar el inicio y el seguimiento de partidas en una sola sección: sin pedir ID ni ganador al iniciar, mostrando estado (`En juego` / `Terminado`), pidiendo el ganador en un diálogo al terminar y permitiendo consultar el estado |
 | Revisor de tu PR | **Nasir D** |
-| PR que revisas tú | El de **Oscar A** (`feat/valoracion-estrellas`) |
+| PR que revisas tú | El de **Oscar A** (`feat/partidas-logica`) |
 
 > [!IMPORTANT]
-> **Orden de merge obligatorio:** **Raghad C (`feat/partidas-logica`) debe hacer merge a `main` ANTES que tú.** Antes de hacer tu merge final, ejecuta **`git pull origin main`** en tu rama `feat/partidas-consola` y comprueba que compila todo junto con `./mvnw test-compile`.
+> **Orden de merge obligatorio:** **Oscar A (`feat/partidas-logica`) debe hacer merge a `main` ANTES que tú.** Antes de hacer tu merge final, ejecuta **`git pull origin main`** en tu rama `feat/partidas-consola` y comprueba que compila todo junto con `./mvnw test-compile`.
 
 > [!CAUTION]
 > **NO subas la carpeta `entregas_sesion2/` a GitHub.** Si la tienes dentro del repositorio, añádela al exclude local con
@@ -528,5 +528,5 @@ Comprueba en el segundo `git status` que **solo** aparecen tus archivos en verde
 1. En GitHub: **Compare & pull request** → base `main` ← compare `feat/partidas-consola`.
 2. Título: `feat: interfaz unificada de partidas con estado y ganador al terminar`.
 3. **Reviewers → Nasir D.**
-4. Antes de pulsar **Merge pull request**, asegúrate de que el PR de **Raghad C** ya está fusionado en `main`, ejecuta `git pull origin main` en tu rama y verifica `./mvnw test-compile`.
-5. Tu revisión pendiente: el PR de **Oscar A** (`feat/valoracion-estrellas`). Comprueba que la valoración se muestra en estrellas enteras (`★★★☆☆`) y se mantiene la validación 1-5.
+4. Antes de pulsar **Merge pull request**, asegúrate de que el PR de **Oscar A** ya está fusionado en `main`, ejecuta `git pull origin main` en tu rama y verifica `./mvnw test-compile`.
+5. Tu revisión pendiente: el PR de **Oscar A** (`feat/partidas-logica`). Comprueba que existen `EstadoPartida`, la restricción por juego (no global), la restricción por estado del juego (`Dañado` / `Prestado`), el ID automático y la persistencia compatible en `CsvPartidaRepositorio`.
