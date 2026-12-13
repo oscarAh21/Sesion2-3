@@ -1,9 +1,9 @@
-# Entrega Sesión 2 — Lobna B · Unificación de búsqueda por nombre
+# Entrega Sesión 2 — Lobna B · Unificación de búsqueda y limpieza de Catálogo
 
 | Dato | Valor |
 | --- | --- |
 | Rama local | `feat/unificar-busqueda` |
-| Tarea | Eliminar la búsqueda por nombre exacto, mantener únicamente el filtro por nombre parcial y limpiar el código duplicado |
+| Tarea | Eliminar la búsqueda por nombre exacto, limpiar la pestaña Catálogo (sin botón ni mensajes residuales) y mantener únicamente el filtro por nombre parcial |
 | Revisor de tu PR | **Oscar A** |
 | PR que revisas tú | El de **Raghad C** (`feat/partidas-logica`) |
 
@@ -46,14 +46,14 @@ cd 2026-2027_IS2_PROYECTO_L2_G2
 cd ..
 ```
 
-Prueba manual: `./mvnw exec:java` → pestaña **Catálogo**: ya no aparece el campo ni el botón de búsqueda por nombre exacto, sino un aviso indicando que se use la pestaña **Filtros** (coincidencia parcial). Comprueba que **Filtros → Nombre** sigue funcionando normalmente.
+Prueba manual: `./mvnw exec:java` → pestaña **Catálogo**: solo se ve la tabla y el panel inferior con la información del juego seleccionado (sin búsqueda exacta, sin botón "Ver catálogo completo" y sin mensajes aclaratorios). En **Filtros → Nombre** el filtro por coincidencia parcial sigue funcionando normalmente.
 
 ## 4. Qué cambió (para defenderlo y para la descripción del PR)
 
-- **`CatalogoService`** (aplicación): se elimina `buscarPorNombreExacto(String)` y el import no usado de `ValidacionException`. Se actualiza el Javadoc para indicar que la búsqueda por nombre vive únicamente en `FiltroJuegosService#filtrarPorNombre(String)`.
-- **`JuegoRepositorio`** (dominio) y **`CsvJuegoRepositorio`** (persistencia): se elimina el método `buscarPorTituloExacto(String)` que quedaba en desuso.
-- **`CatalogoPanel`** (presentación): se eliminan el campo `txtNombreExacto`, el botón "Buscar por nombre exacto", el método `buscarPorNombreExacto()` y sus listeners. Se deja el botón "Ver catálogo completo" y una nota orientando al usuario a la pestaña **Filtros**.
-- No se modifica `FiltroJuegosService` ni `FiltrosPanel`: la búsqueda por nombre parcial ya existía allí y sigue intacta.
+- **`CatalogoService`** (aplicación): se elimina `buscarPorNombreExacto(String)` y el import no usado de `ValidacionException`. Javadoc limpio.
+- **`JuegoRepositorio`** (dominio) y **`CsvJuegoRepositorio`** (persistencia): se elimina `buscarPorTituloExacto(String)`, que quedaba en desuso.
+- **`CatalogoPanel`** (presentación): se elimina todo el panel superior de búsqueda (campo `txtNombreExacto`, botón "Buscar por nombre exacto", botón "Ver catálogo completo", método `buscarPorNombreExacto()` y sus listeners), sin dejar ningún mensaje residual.
+- No se modifica `FiltroJuegosService` ni `FiltrosPanel`: la búsqueda por nombre parcial sigue intacta.
 
 ## 5. Subir los cambios
 
@@ -61,7 +61,7 @@ Prueba manual: `./mvnw exec:java` → pestaña **Catálogo**: ya no aparece el c
 git status
 git add 2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/aplicacion/CatalogoService.java 2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/dominio/repositorio/JuegoRepositorio.java 2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/persistencia/CsvJuegoRepositorio.java 2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/presentacion/CatalogoPanel.java
 git status
-git commit -m "feat(busqueda): eliminar búsqueda exacta y unificar en filtro parcial"
+git commit -m "feat(busqueda): eliminar búsqueda exacta y limpiar pestaña Catálogo"
 git push -u origin feat/unificar-busqueda
 ```
 
@@ -70,7 +70,7 @@ Comprueba en el segundo `git status` que **solo** aparecen esos 4 archivos en ve
 ## 6. Pull Request
 
 1. En GitHub: **Compare & pull request** → base `main` ← compare `feat/unificar-busqueda`.
-2. Título: `feat: unificar búsqueda por nombre (eliminar búsqueda exacta)`.
+2. Título: `feat: unificar búsqueda por nombre y limpiar pestaña Catálogo`.
 3. Descripción: copia el apartado 4.
 4. **Reviewers → Oscar A.**
-5. Tu revisión pendiente: el PR de **Raghad C** (`feat/partidas-logica`). Comprueba que compila, que existen `EstadoPartida` (`EN_JUEGO` / `TERMINADO`) y `PartidaEnMemoriaRepositorio`, y que `PartidaService.iniciarPartida` impide iniciar una nueva partida si ya hay una `EN_JUEGO`.
+5. Tu revisión pendiente: el PR de **Raghad C** (`feat/partidas-logica`). Comprueba que existen `EstadoPartida`, la restricción por juego (no global), la restricción por estado del juego (`Dañado` / `Prestado`), el ID automático y la persistencia compatible en `CsvPartidaRepositorio`.

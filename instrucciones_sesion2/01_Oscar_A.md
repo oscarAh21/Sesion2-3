@@ -37,7 +37,7 @@ Todos son **Reemplazar archivo existente** (copia el archivo de esta carpeta enc
 | `2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/aplicacion/ValoracionService.java` | `2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/aplicacion/ValoracionService.java` | Reemplazar archivo existente |
 
 > [!WARNING]
-> `CatalogoPanel.java` también lo modifica Lobna B. Tu versión solo cambia **una línea** (la de `String val = ...` en `mostrarDetalleSeleccionado`). Se ha comprobado que ambos PR se fusionan sin conflictos. Si haces merge **después** de Lobna, ejecuta antes `git pull origin main` en tu rama: Git combinará los dos cambios automáticamente. **No** copies tu `CatalogoPanel.java` encima de una versión que ya tenga los cambios de Lobna.
+> `CatalogoPanel.java` también lo modifica **Lobna B**. Tu versión solo cambia **una línea** (la de `String val = ...` en `mostrarDetalleSeleccionado`). Se ha comprobado que ambos PR se fusionan automáticamente sin conflictos. Si haces merge **después** de Lobna, ejecuta antes `git pull origin main` en tu rama. **No** copies tu `CatalogoPanel.java` encima de una versión que ya tenga los cambios de Lobna.
 
 ## 3. Comprobar que compila
 
@@ -52,13 +52,13 @@ Prueba manual: `./mvnw exec:java` → pestaña **Valoraciones**: asigna 3 a un j
 ## 4. Qué cambió (para defenderlo y para la descripción del PR)
 
 - **`Juego`** (dominio): nuevas constantes `ESTRELLA_LLENA` (`★`), `ESTRELLA_VACIA` (`☆`), `TEXTO_SIN_VALORACION` y dos métodos:
-  - `static String formatearValoracionEstrellas(Integer valoracion)` → `null` ⇒ "Sin valoración"; `3` ⇒ `★★★☆☆`. Reutiliza `validarValoracionOpcional`, así que cualquier valor fuera de 1-5 lanza `ValidacionException` (validación estricta).
-  - `String getValoracionEstrellas()` (igual que los ya existentes `getDuracionFormateada()` / `getJugadoresFormateados()`).
-- **`JuegoTableModel`**: la columna "Valoración" muestra estrellas → afecta a las tablas de Catálogo, Filtros, Estados, Valoraciones y "Juegos jugados en el último año".
+  - `static String formatearValoracionEstrellas(Integer valoracion)` → `null` ⇒ `"Sin valoración"`; `3` ⇒ `★★★☆☆`. Reutiliza `validarValoracionOpcional`, así que cualquier valor fuera de 1-5 lanza `ValidacionException`.
+  - `String getValoracionEstrellas()`.
+- **`JuegoTableModel`**: la columna "Valoración" muestra estrellas en todas las tablas de juegos (Catálogo, Filtros, Estados, Valoraciones y Juegos jugados en el último año).
 - **`CatalogoPanel`**: el detalle del juego seleccionado muestra estrellas.
-- **`ValoracionesPanel`**: la etiqueta "Valoración actual", los mensajes de éxito y el desplegable (renderer `★★★☆☆ (3)`) usan estrellas. El valor seleccionado sigue siendo un `Integer` 1-5, por lo que la validación del servicio no cambia.
+- **`ValoracionesPanel`**: la etiqueta "Valoración actual", los mensajes de éxito y el desplegable (renderer `★★★☆☆ (3)`) usan estrellas. El valor seleccionado sigue siendo un `Integer` 1-5.
 - **`ValoracionService`**: el mensaje de "ya tiene una valoración asignada" muestra estrellas.
-- No se modifica el CSV: la valoración se sigue guardando como entero.
+- El CSV no cambia: la valoración se sigue almacenando como entero.
 
 ## 5. Subir los cambios
 
@@ -78,4 +78,4 @@ Comprueba en el segundo `git status` que **solo** aparecen esos 5 archivos en ve
 2. Título: `feat: valoración en estrellas enteras (1 a 5)`.
 3. Descripción: copia el apartado 4.
 4. **Reviewers → Younes E.**
-5. Tu revisión pendiente: el PR de **Lobna B** (`feat/unificar-busqueda`). Comprueba que compila y que en la pestaña Catálogo ya no existe la búsqueda por nombre exacto.
+5. Tu revisión pendiente: el PR de **Lobna B** (`feat/unificar-busqueda`). Comprueba que compila y que la pestaña Catálogo está limpia (sin búsqueda exacta, sin botón "Ver catálogo completo" y sin mensajes residuales).

@@ -1,9 +1,9 @@
-# Entrega Sesión 2 — Raghad C · Lógica de partidas con estado
+# Entrega Sesión 2 — Raghad C · Lógica y persistencia de partidas con estado
 
 | Dato | Valor |
 | --- | --- |
 | Rama local | `feat/partidas-logica` |
-| Tarea | Añadir estados `EN_JUEGO` / `TERMINADO` a `Partida`, almacenamiento en memoria y regla que impide iniciar una partida si ya hay otra `EN_JUEGO` |
+| Tarea | Añadir `EstadoPartida` (`EN_JUEGO` / `TERMINADO`), ganador solo al terminar, restricción por juego y por estado del juego (`Dañado` / `Prestado`), ID automático y persistencia compatible en `CsvPartidaRepositorio` |
 | Revisor de tu PR | **Lobna B** |
 | PR que revisas tú | El de **Nasir D** (`docs/acuerdos-y-adr-v2`) |
 
@@ -12,7 +12,7 @@
 > `Add-Content .git/info/exclude "entregas_sesion2/"` y **nunca** uses `git add .` sin revisar `git status`.
 
 > [!IMPORTANT]
-> **Orden de merge:** **Tú (Raghad C) debes hacer merge a `main` ANTES que Younes E (`feat/partidas-consola`).** La interfaz de Younes llama directamente a tus métodos (`iniciarPartida`, `terminarPartida`, `consultarEstadoPartida`, `obtenerPartidaEnJuego`, `listarPartidasConEstado`) y usa el enum `EstadoPartida`. Avisa a Younes en cuanto tu PR esté fusionado en `main`.
+> **Orden de merge:** **Tú (Raghad C) debes hacer merge a `main` ANTES que Younes E (`feat/partidas-consola`).** La interfaz de Younes usa `EstadoPartida` y llama directamente a tus métodos (`iniciarPartida`, `terminarPartida`, `consultarEstadoPartida`, `listarPartidasEnJuego`). Avisa a Younes en cuanto tu PR esté fusionado en `main`.
 
 ---
 
@@ -32,10 +32,12 @@ git checkout main && git pull && git checkout -b feat/partidas-logica
 | Archivo en esta carpeta | Ruta exacta en el proyecto | Acción |
 | --- | --- | --- |
 | `2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/dominio/EstadoPartida.java` | `2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/dominio/EstadoPartida.java` | **Crear archivo nuevo** |
-| `2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/persistencia/PartidaEnMemoriaRepositorio.java` | `2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/persistencia/PartidaEnMemoriaRepositorio.java` | **Crear archivo nuevo** |
 | `2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/dominio/Partida.java` | `2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/dominio/Partida.java` | Reemplazar archivo existente |
+| `2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/dominio/repositorio/PartidaRepositorio.java` | `2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/dominio/repositorio/PartidaRepositorio.java` | Reemplazar archivo existente |
+| `2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/persistencia/CsvPartidaRepositorio.java` | `2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/persistencia/CsvPartidaRepositorio.java` | Reemplazar archivo existente |
 | `2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/aplicacion/PartidaService.java` | `2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/aplicacion/PartidaService.java` | Reemplazar archivo existente |
-| `2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/Main.java` | `2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/Main.java` | Reemplazar archivo existente |
+
+*(No hay archivos que eliminar respecto a la versión inicial v1, y `Main.java` no necesita cambios.)*
 
 ## 3. Comprobar que compila
 
@@ -47,31 +49,29 @@ cd ..
 
 ## 4. Qué cambió (para defenderlo y para la descripción del PR)
 
-- **`EstadoPartida`** (nuevo enum en `dominio`): valores `EN_JUEGO("En juego")` y `TERMINADO("Terminado")`, siguiendo el mismo patrón que `EstadoJuego` (`getEtiqueta()`, `fromTexto(String)`, `toString()`).
+- **`EstadoPartida`** (nuevo enum en `dominio`): `EN_JUEGO("En juego")` y `TERMINADO("Terminado")`, con `getEtiqueta()`, `fromTexto(String)` y `toString()`.
 - **`Partida`** (dominio):
-  - Se añade el atributo `estado` (`EstadoPartida`).
-  - Se mantiene el constructor original de 6 parámetros (asigna `TERMINADO`), garantizando compatibilidad total con el historial CSV (`CsvPartidaRepositorio`).
-  - Nuevo constructor de 7 parámetros que acepta `EstadoPartida`. Regla de invariante: una partida `EN_JUEGO` no puede tener ganador.
-  - Nuevos métodos: `getEstado()`, `estaEnJuego()` y `terminar()` (solo permite `EN_JUEGO → TERMINADO`; lanza `ValidacionException` si ya estaba terminada).
-- **`PartidaEnMemoriaRepositorio`** (nueva clase en `persistencia`): implementa la interfaz existente `PartidaRepositorio` guardando las partidas con estado en una `ArrayList` en memoria.
+  - Nuevo atributo `estado` (`EstadoPartida`). Constructor original de 6 parámetros mantenido (asigna `TERMINADO`); nuevo constructor de 7 parámetros que impide crear una partida `EN_JUEGO` con ganador.
+  - Nuevos métodos `getEstado()`, `estaEnJuego()`, `terminar()` y `terminar(String ganador, TipoGanador tipoGanador)` (valida la coherencia del ganador — individual, equipo o sin ganador — y solo permite `EN_JUEGO → TERMINADO`).
+- **`PartidaRepositorio`** y **`CsvPartidaRepositorio`**:
+  - Se añaden `Optional<Partida> buscarPorId(int id)` y `void actualizar(Partida partida)`.
+  - Lectura compatible con CSV heredados de 7 columnas (tratadas como `TERMINADO`) y escritura con 8 columnas añadiendo `"Estado"`.
 - **`PartidaService`** (aplicación):
-  - El constructor recibe ahora 3 repositorios: `(JuegoRepositorio, PartidaRepositorio, PartidaRepositorio partidaConEstadoRepositorio)`.
-  - Nuevos métodos (contrato consumido por Younes E):
-    - `Partida iniciarPartida(int juegoId, int numeroParticipantes)` — valida que **no exista otra partida `EN_JUEGO`**, valida juego y rango de participantes, y crea la partida en `EN_JUEGO`.
-    - `Partida terminarPartida(int partidaId)` — pasa la partida a `TERMINADO`.
-    - `EstadoPartida consultarEstadoPartida(int partidaId)` — devuelve `EN_JUEGO` o `TERMINADO`.
-    - `Optional<Partida> obtenerPartidaEnJuego()`
-    - `boolean hayPartidaEnJuego()`
-    - `List<Partida> listarPartidasConEstado()`
-- **`Main`**: instancia `PartidaEnMemoriaRepositorio` y lo inyecta en `PartidaService`.
+  - Mantiene el constructor original de 2 repositorios (única fuente de verdad e ID automático único).
+  - `Partida iniciarPartida(int juegoId, int numeroParticipantes)` y `iniciarPartida(int juegoId, int numeroParticipantes, LocalDate fecha)`:
+    - Bloquea iniciar si el juego está en estado **`Dañado`** o **`Prestado`**.
+    - Bloquea iniciar si ya existe otra partida `EN_JUEGO` **del mismo juego** (sí permite partidas en curso de juegos distintos).
+    - Valida el rango de participantes del juego y genera el ID automáticamente con `obtenerSiguienteId()`.
+  - `Partida terminarPartida(int partidaId, String ganador, TipoGanador tipoGanador)` y `terminarPartidaSinGanador(int partidaId)`: actualizan estado y ganador y persisten en CSV.
+  - `EstadoPartida consultarEstadoPartida(int partidaId)`, `Optional<Partida> obtenerPartidaEnJuego(int juegoId)` y `List<Partida> listarPartidasEnJuego()`.
 
 ## 5. Subir los cambios
 
 ```bash
 git status
-git add 2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/dominio/EstadoPartida.java 2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/persistencia/PartidaEnMemoriaRepositorio.java 2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/dominio/Partida.java 2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/aplicacion/PartidaService.java 2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/Main.java
+git add 2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/dominio/EstadoPartida.java 2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/dominio/Partida.java 2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/dominio/repositorio/PartidaRepositorio.java 2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/persistencia/CsvPartidaRepositorio.java 2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/aplicacion/PartidaService.java
 git status
-git commit -m "feat(partidas): añadir estados EN_JUEGO/TERMINADO y almacenamiento en memoria"
+git commit -m "feat(partidas): añadir estados EN_JUEGO/TERMINADO, reglas y persistencia"
 git push -u origin feat/partidas-logica
 ```
 
@@ -80,8 +80,8 @@ Comprueba en el segundo `git status` que **solo** aparecen esos 5 archivos en ve
 ## 6. Pull Request
 
 1. En GitHub: **Compare & pull request** → base `main` ← compare `feat/partidas-logica`.
-2. Título: `feat: lógica de partidas con estado (EN_JUEGO / TERMINADO)`.
+2. Título: `feat: lógica y persistencia de partidas con estado`.
 3. Descripción: copia el apartado 4.
 4. **Reviewers → Lobna B.**
 5. Cuando sea aprobado, haz merge a `main` y **avisa a Younes E** para que haga `git pull origin main` en su rama.
-6. Tu revisión pendiente: el PR de **Nasir D** (`docs/acuerdos-y-adr-v2`). Comprueba que la tabla de acuerdos incluye A-19, A-20 y A-21 y que `ADR-001-partidas-con-estado.md` refleja fielmente tu diseño.
+6. Tu revisión pendiente: el PR de **Nasir D** (`docs/acuerdos-y-adr-v2`). Comprueba que los acuerdos A-19..A-21, las reglas 14-16 y `ADR-001-partidas-con-estado.md` reflejan fielmente el diseño final.
