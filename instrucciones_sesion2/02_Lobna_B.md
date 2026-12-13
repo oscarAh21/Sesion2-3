@@ -4,8 +4,8 @@
 | --- | --- |
 | Rama local | `feat/unificar-busqueda` |
 | Tarea | Eliminar la búsqueda por nombre exacto, limpiar la pestaña Catálogo (sin botón ni mensajes residuales) y mantener únicamente el filtro por nombre parcial |
-| Revisor de tu PR | **Oscar A** |
-| PR que revisas tú | El de **Raghad C** (`feat/valoracion-estrellas`) |
+| Revisor de tu PR | **Raghad C** |
+| PR que revisas tú | El de **Oscar A** (`feat/partidas-logica`) |
 
 > [!CAUTION]
 > **NO subas la carpeta `entregas_sesion2/` a GitHub.** Si la tienes dentro del repositorio, añádela al exclude local con
@@ -267,5 +267,5 @@ Comprueba en el segundo `git status` que **solo** aparecen tus archivos en verde
 
 1. En GitHub: **Compare & pull request** → base `main` ← compare `feat/unificar-busqueda`.
 2. Título: `feat: unificar búsqueda por nombre y limpiar pestaña Catálogo`.
-3. **Reviewers → Oscar A.**
-4. Tu revisión pendiente: el PR de **Raghad C** (`feat/valoracion-estrellas`). Comprueba que la valoración se muestra en estrellas enteras (`★★★☆☆`) en tabla, detalle y desplegable, manteniendo la validación estricta 1-5.
+3. **Reviewers → Raghad C.**
+4. Tu revisión pendiente: el PR de **Oscar A** (`feat/partidas-logica`). Comprueba que existen `EstadoPartida`, la restricción por juego (no global), la restricción por estado del juego (`Dañado` / `Prestado`), el ID automático y la persistencia compatible en `CsvPartidaRepositorio`.

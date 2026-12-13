@@ -6,11 +6,11 @@ Guías paso a paso (línea a línea) para cada integrante del grupo. **El códig
 
 | # | Integrante | Rama | Revisor de su PR | PR que revisa | Guía |
 | --- | --- | --- | --- | --- | --- |
-| 1 | **Oscar A** | `feat/partidas-logica` | Younes E | Lobna B | [Ver instrucciones](01_Oscar_A.md) |
-| 2 | **Lobna B** | `feat/unificar-busqueda` | Oscar A | Raghad C | [Ver instrucciones](02_Lobna_B.md) |
-| 3 | **Raghad C** | `feat/valoracion-estrellas` | Lobna B | Nasir D | [Ver instrucciones](03_Raghad_C.md) |
-| 4 | **Nasir D** | `docs/acuerdos-y-adr-v2` | Raghad C | Younes E | [Ver instrucciones](04_Nasir_D.md) |
-| 5 | **Younes E** | `feat/partidas-consola` | Nasir D | Oscar A | [Ver instrucciones](05_Younes_E.md) |
+| 1 | **Oscar A** | `feat/partidas-logica` | Lobna B | Younes E | [Ver instrucciones](01_Oscar_A.md) |
+| 2 | **Lobna B** | `feat/unificar-busqueda` | Raghad C | Oscar A | [Ver instrucciones](02_Lobna_B.md) |
+| 3 | **Raghad C** | `feat/valoracion-estrellas` | Nasir D | Lobna B | [Ver instrucciones](03_Raghad_C.md) |
+| 4 | **Nasir D** | `docs/acuerdos-y-adr-v2` | Younes E | Raghad C | [Ver instrucciones](04_Nasir_D.md) |
+| 5 | **Younes E** | `feat/partidas-consola` | Oscar A | Nasir D | [Ver instrucciones](05_Younes_E.md) |
 
 ## Orden de merge importante
 

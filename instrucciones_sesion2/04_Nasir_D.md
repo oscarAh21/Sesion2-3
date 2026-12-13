@@ -4,8 +4,8 @@
 | --- | --- |
 | Rama local | `docs/acuerdos-y-adr-v2` |
 | Tarea | Actualizar la tabla de acuerdos con los cambios confirmados tras el BTC y crear el ADR de gestión unificada de partidas con estado |
-| Revisor de tu PR | **Raghad C** |
-| PR que revisas tú | El de **Younes E** (`feat/partidas-consola`) |
+| Revisor de tu PR | **Younes E** |
+| PR que revisas tú | El de **Raghad C** (`feat/valoracion-estrellas`) |
 
 > [!CAUTION]
 > **NO subas la carpeta `entregas_sesion2/` a GitHub.** Si la tienes dentro del repositorio, añádela al exclude local con
@@ -226,5 +226,5 @@ Comprueba en el segundo `git status` que **solo** aparecen tus archivos en verde
 
 1. En GitHub: **Compare & pull request** → base `main` ← compare `docs/acuerdos-y-adr-v2`.
 2. Título: `docs: acuerdos v2 y ADR-001 de partidas con estado`.
-3. **Reviewers → Raghad C.**
-4. Tu revisión pendiente: el PR de **Younes E** (`feat/partidas-consola`). Comprueba que la interfaz unificada no pide ID ni ganador al iniciar, pide el ganador solo al terminar y compila tras el merge de **Oscar A**.
+3. **Reviewers → Younes E.**
+4. Tu revisión pendiente: el PR de **Raghad C** (`feat/valoracion-estrellas`). Comprueba que la valoración se muestra en estrellas enteras (`★★★☆☆`) en tabla, detalle y desplegable, manteniendo la validación estricta 1-5.

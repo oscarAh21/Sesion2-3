@@ -4,8 +4,8 @@
 | --- | --- |
 | Rama local | `feat/valoracion-estrellas` |
 | Tarea | Mostrar la valoración como estrellas enteras (`★★★☆☆`) manteniendo validación estricta 1-5 |
-| Revisor de tu PR | **Lobna B** |
-| PR que revisas tú | El de **Nasir D** (`docs/acuerdos-y-adr-v2`) |
+| Revisor de tu PR | **Nasir D** |
+| PR que revisas tú | El de **Lobna B** (`feat/unificar-busqueda`) |
 
 > [!CAUTION]
 > **NO subas la carpeta `entregas_sesion2/` a GitHub.** Si la tienes dentro del repositorio, añádela al exclude local con
@@ -263,5 +263,5 @@ Comprueba en el segundo `git status` que **solo** aparecen tus archivos en verde
 
 1. En GitHub: **Compare & pull request** → base `main` ← compare `feat/valoracion-estrellas`.
 2. Título: `feat: valoración en estrellas enteras (1 a 5)`.
-3. **Reviewers → Lobna B.**
-4. Tu revisión pendiente: el PR de **Nasir D** (`docs/acuerdos-y-adr-v2`). Comprueba que `requisitos.md` incluye A-19..A-21 y las reglas 14-16, y que `ADR-001-partidas-con-estado.md` coincide con la implementación final.
+3. **Reviewers → Nasir D.**
+4. Tu revisión pendiente: el PR de **Lobna B** (`feat/unificar-busqueda`). Comprueba que compila y que la pestaña Catálogo queda limpia (sin búsqueda exacta, sin botón *Ver catálogo completo* y sin mensajes residuales).

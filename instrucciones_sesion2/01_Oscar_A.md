@@ -4,8 +4,8 @@
 | --- | --- |
 | Rama local | `feat/partidas-logica` |
 | Tarea | Añadir `EstadoPartida` (`EN_JUEGO` / `TERMINADO`), ganador solo al terminar, restricción por juego y por estado del juego (`Dañado` / `Prestado`), ID automático y persistencia compatible en `CsvPartidaRepositorio` |
-| Revisor de tu PR | **Younes E** |
-| PR que revisas tú | El de **Lobna B** (`feat/unificar-busqueda`) |
+| Revisor de tu PR | **Lobna B** |
+| PR que revisas tú | El de **Younes E** (`feat/partidas-consola`) |
 
 > [!IMPORTANT]
 > **Orden de merge:** **Tú (Oscar A) debes hacer merge a `main` ANTES que Younes E (`feat/partidas-consola`).** Su interfaz usa `EstadoPartida` y llama directamente a `iniciarPartida`, `terminarPartida`, `consultarEstadoPartida` y `listarPartidasEnJuego`. Avisa a Younes en cuanto tu PR esté en `main`.
@@ -583,6 +583,6 @@ Comprueba en el segundo `git status` que **solo** aparecen tus archivos en verde
 
 1. En GitHub: **Compare & pull request** → base `main` ← compare `feat/partidas-logica`.
 2. Título: `feat: lógica y persistencia de partidas con estado`.
-3. **Reviewers → Younes E.**
+3. **Reviewers → Lobna B.**
 4. Cuando sea aprobado, haz merge a `main` y **avisa a Younes E** para que ejecute `git pull origin main` en su rama.
-5. Tu revisión pendiente: el PR de **Lobna B** (`feat/unificar-busqueda`). Comprueba que compila y que la pestaña Catálogo queda limpia (sin búsqueda exacta, sin botón *Ver catálogo completo* y sin mensajes residuales).
+5. Tu revisión pendiente: el PR de **Younes E** (`feat/partidas-consola`). Comprueba que la interfaz unificada no pide ID ni ganador al iniciar, pide el ganador solo al terminar y compila tras tu merge.
