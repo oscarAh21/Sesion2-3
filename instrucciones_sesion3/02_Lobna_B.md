@@ -194,6 +194,22 @@ Abre el reporte HTML generado en:
 | **CB-01** | RF-06.1 / RF-06.4 | Caja blanca (cobertura de ramas) | Catálogo en `@TempDir`; juego #1 `Dañado`, juego #2 `Prestado` | Invocar `iniciarPartida` cubriendo `juegoId=-1`, `Dañado`, `Prestado`, partida ya `EN_JUEGO` y participantes fuera de rango | Cada rama lanza la excepción esperada (`JuegoNoEncontradoException` o `ValidacionException`) | Pasa (`PASS`) |
 | **CB-02** | RF-06.2 / R-11 | Caja blanca (cobertura de ramas) | Partida `EN_JUEGO` del juego #1 | Invocar `terminarPartida` con ganador sin tipo, tipo sin ganador, `"  Equipo Rojo  "` (`EQUIPO`), re-terminar, y `terminarPartidaSinGanador` | Se recorren todas las ramas de `terminar` y `validarCoherenciaGanador` | Pasa (`PASS`) |
 
+### Tabla detallada estilo PR3 — Cobertura de caminos y decisiones (lista para la Memoria)
+
+| ID | Método | Entrada / Contexto | Camino / Ramas evaluadas | Esperado | Observado | Veredicto (C/F) |
+| --- | --- | --- | --- | --- | --- | --- |
+| **R1** | `PartidaService.iniciarPartida` | `juegoId = -1, participantes = 2` | `obtenerJuego(-1)` → `orElseThrow` | Lanza `JuegoNoEncontradoException` | Lanza `JuegoNoEncontradoException` | C |
+| **R2** | `PartidaService.iniciarPartida` | Juego #1 en estado `DANADO` | `juego.getEstado() == DANADO` (`true`) | Lanza `ValidacionException` | Lanza `ValidacionException` | C |
+| **R3** | `PartidaService.iniciarPartida` | Juego #2 en estado `PRESTADO` | `DANADO` (`false`) \|\| `PRESTADO` (`true`) | Lanza `ValidacionException` | Lanza `ValidacionException` | C |
+| **R4** | `PartidaService.iniciarPartida` | Juego #1 `DISPONIBLE` con partida previa `EN_JUEGO` | `obtenerPartidaEnJuego(1).isPresent()` (`true`) | Lanza `ValidacionException` | Lanza `ValidacionException` | C |
+| **R5** | `PartidaService.iniciarPartida` | Juego #1 `DISPONIBLE`, sin `EN_JUEGO`, `participantes = max + 10` | `validarNumeroParticipantes` → fuera de rango (`true`) | Lanza `ValidacionException` | Lanza `ValidacionException` | C |
+| **R6** | `PartidaService.iniciarPartida` | Juego #1 `DISPONIBLE`, sin `EN_JUEGO`, `participantes = min` | Todas las guardas `false` → guarda `EN_JUEGO` | Devuelve `Partida` en `EN_JUEGO` | Devuelve `Partida` en `EN_JUEGO` | C |
+| **R7** | `Partida.terminar` | Partida ya en `TERMINADO` | `estado == TERMINADO` (`true`) | Lanza `ValidacionException` | Lanza `ValidacionException` | C |
+| **R8** | `Partida.terminar` | `EN_JUEGO`, `ganador = "   "`, `tipo = INDIVIDUAL` | `sinGanador` (`true`) && `tipoGanador != null` (`true`) | Lanza `ValidacionException` | Lanza `ValidacionException` | C |
+| **R9** | `Partida.terminar` | `EN_JUEGO`, `ganador = "Equipo Rojo"`, `tipo = null` | `!sinGanador` (`true`) && `tipoGanador == null` (`true`) | Lanza `ValidacionException` | Lanza `ValidacionException` | C |
+| **R10** | `Partida.terminar` | `EN_JUEGO`, `ganador = "  Equipo Rojo  "`, `tipo = EQUIPO` | `!sinGanador` && `tipoGanador != null` → `trim()` y `TERMINADO` | Estado `TERMINADO`, `ganador = "Equipo Rojo"` | Estado `TERMINADO`, `"Equipo Rojo"` | C |
+| **R11** | `Partida.terminar` | `EN_JUEGO`, `terminarPartidaSinGanador(id)` (`null, null`) | `sinGanador` (`true`) && `tipoGanador == null` → `TERMINADO` | Estado `TERMINADO`, `ganador = null`, `tipo = null` | Estado `TERMINADO`, `null`, `null` | C |
+
 ## 6. Subir los cambios
 
 ```bash

@@ -156,6 +156,13 @@ Archivo: `2026-2027_IS2_PROYECTO_L2_G2/src/main/java/es/uv/is2/juegos/aplicacion
 | **PA-09** | **Partidas e Historial** | Subpestaña **Juegos jugados en el último año** → **Consultar...** | `#1 - Catan` y `#2` **NO** aparecen todavía porque siguen `En juego` (fix verificado). |
 | **PA-10** | **Partidas e Historial** | Seleccionar la partida `En juego` de `#1 - Catan` → **Consultar estado** → **Terminar partida** → ganador `"Oscar"`, tipo `Individual` | Muestra `En juego`, pasa a `Terminado` con ganador `"Oscar"` (`Individual`), y `#1 - Catan` ya aparece en **Juegos jugados en el último año**. |
 
+### Tabla detallada estilo PR3 — Comprobación Antes vs. Después del arreglo (`RegresionDefectoTest`)
+
+| Caso | Escenario / Entrada | Esperado | Antes de corregir (Observado y C/F) | Después de corregir (Observado y C/F) |
+| --- | --- | --- | --- | --- |
+| **R1 (Regresión)** | Juego #1 sin partidas previas; `iniciarPartida(1, min, hoy)` (estado `EN_JUEGO`) y llamada a `consultarJuegosJugadosUltimoAnio(hoy)` | Lista vacía (`[]`): una partida `EN_JUEGO` no debe contarse aún como juego jugado | Devuelve `[#1 - Catan]` (`size=1`); falla `assertTrue(jugadosMientrasEnCurso.isEmpty())` → **F** | Devuelve lista vacía `[]` → **C** |
+| **R2 (Control)** | Tras `R1`, llamar a `terminarPartidaSinGanador(enCurso.getId())` (pasa a `TERMINADO`) y volver a llamar a `consultarJuegosJugadosUltimoAnio(hoy)` | Lista con 1 elemento (`[#1 - Catan]`) | Devuelve `[#1 - Catan]` (`size=1`) → **C** | Devuelve `[#1 - Catan]` (`size=1`) → **C** |
+
 ## 5. Subir los cambios
 
 ```bash

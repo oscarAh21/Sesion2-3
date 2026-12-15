@@ -235,6 +235,44 @@ cd ..
 - **Tabla de decisión (`iniciarPartida`):** combina las 3 condiciones independientes acordadas en Sesión 2 (estado del juego, existencia de otra partida `EN_JUEGO` del mismo juego vs otro juego, y rango de participantes) sin explosión combinatoria.
 - **Estados de `Partida`:** cubre el ciclo completo `EN_JUEGO → TERMINADO` y bloquea las dos transiciones inválidas (nacer `EN_JUEGO` con ganador y volver a terminar una partida `TERMINADO`).
 
+### Tablas detalladas estilo PR3 (listas para la Memoria)
+
+#### Tabla 1 — Tabla de decisión (`PartidaService.iniciarPartida`)
+
+| ID | Estado del juego | ¿Ya tiene partida `EN_JUEGO`? | Participantes | C1 (Disponible) | C2 (Sin `EN_JUEGO`) | C3 (En rango) | Esperado | Observado | Veredicto (C/F) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **TD-01** | `Disponible` (Juego #1) | No | `minJugadores` | Sí | Sí | Sí | Crea partida en `EN_JUEGO` | Creada partida #1 en `EN_JUEGO` | C |
+| **TD-02** | `Disponible` (Juego #1) | Sí (mismo juego) | `minJugadores` | Sí | No | Sí | Lanza `ValidacionException` | Lanza `ValidacionException` | C |
+| **TD-03** | `Disponible` (Juego #2) | No (Juego #1 sí tiene) | `minJugadores` | Sí | Sí | Sí | Crea partida en `EN_JUEGO` en paralelo | Creada partida #2 en `EN_JUEGO` | C |
+| **TD-04** | `Dañado` (Juego #3) | No | `minJugadores` | No | Sí | Sí | Lanza `ValidacionException` | Lanza `ValidacionException` | C |
+| **TD-05** | `Prestado` (Juego #4) | No | `minJugadores` | No | Sí | Sí | Lanza `ValidacionException` | Lanza `ValidacionException` | C |
+| **TD-06** | `Disponible` (Juego #1) | No | `min - 1` / `max + 1` | Sí | Sí | No | Lanza `ValidacionException` | Lanza `ValidacionException` | C |
+
+#### Tabla 2 — Valores límite y particiones (Valoración 1–5 y Participantes)
+
+| ID | Campo | Entrada | Frontera / Partición | Esperado | Observado | Veredicto (C/F) |
+| --- | --- | --- | --- | --- | --- | --- |
+| **VL-01** | Valoración | `null` | Partición sin valorar | `"Sin valoración"` | `"Sin valoración"` | C |
+| **VL-02** | Valoración | `0` | Límite inferior inválido (`1 - 1`) | Lanza `ValidacionException` | Lanza `ValidacionException` | C |
+| **VL-03** | Valoración | `1` | Límite inferior válido | `"★☆☆☆☆"` y persiste `1` | `"★☆☆☆☆"` y `1` | C |
+| **VL-04** | Valoración | `3` | Partición válida interior | `"★★★☆☆"` | `"★★★☆☆"` | C |
+| **VL-05** | Valoración | `5` | Límite superior válido | `"★★★★★"` y persiste `5` | `"★★★★★"` y `5` | C |
+| **VL-06** | Valoración | `6` | Límite superior inválido (`5 + 1`) | Lanza `ValidacionException` | Lanza `ValidacionException` | C |
+| **VL-07** | Participantes | `min - 1` | Límite inferior inválido | Lanza `ValidacionException` | Lanza `ValidacionException` | C |
+| **VL-08** | Participantes | `min` | Límite inferior válido | Inicia partida con `min` | Partida iniciada (`min`) | C |
+| **VL-09** | Participantes | `max` | Límite superior válido | Inicia partida con `max` | Partida iniciada (`max`) | C |
+| **VL-10** | Participantes | `max + 1` | Límite superior inválido | Lanza `ValidacionException` | Lanza `ValidacionException` | C |
+
+#### Tabla 3 — Transiciones de estado (`Partida`)
+
+| ID | Estado inicial | Acción / Transición | Esperado | Observado | Veredicto (C/F) |
+| --- | --- | --- | --- | --- | --- |
+| **TE-01** | *(Nueva)* | Crear `Partida(..., "Ana", INDIVIDUAL, ..., EN_JUEGO)` | Rechazado (`ValidacionException`) | Lanza `ValidacionException` | C |
+| **TE-02** | *(Nueva)* | `iniciarPartida(1, min)` | Pasa a `EN_JUEGO` con `ganador == null` | `EN_JUEGO`, `ganador == null` | C |
+| **TE-03** | `EN_JUEGO` | `terminarPartida(id, "Ana", INDIVIDUAL)` | Pasa a `TERMINADO`, `tuvoGanador() == true`, `"Ana"` | `TERMINADO`, `"Ana"` | C |
+| **TE-04** | `TERMINADO` | `terminarPartida(id, "Luis", EQUIPO)` | Rechazado (`ValidacionException`) | Lanza `ValidacionException` | C |
+| **TE-05** | `TERMINADO` | `iniciarPartida(1, min)` → `terminarPartidaSinGanador(id)` | Permite nueva partida y pasa a `TERMINADO` con `ganador == null` | `TERMINADO`, `ganador == null` | C |
+
 ## 5. Subir los cambios
 
 ```bash

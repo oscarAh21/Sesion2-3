@@ -189,6 +189,22 @@ cd ..
 | **INT-02** | RF-06.1 / RNF-04 | Integración (rechazo sin efectos) | Juego #1 `Dañado` en CSV temporal | `iniciarPartida(1, min)` y `asignarValoracion(2, 9)` | Ambas lanzan `ValidacionException` y el contenido de `partidas.csv` y `juegos_de_mesa.csv` no cambia | Pasa (`PASS`) |
 | **MUT-01** | RF-06 (calidad) | Mutación manual (`||` → `&&`) | Rama temporal `test/mutante-ensayo` | Ejecutar `IntegracionCsvTest` con la condición mutada | El test falla (**mutante muerto**); tras restaurar vuelve a pasar | Mutante muerto (`PASS` tras restaurar) |
 
+### Tablas detalladas estilo PR3 — Mutación manual (listas para la Memoria)
+
+#### Tabla 1 — Resumen de ejecución de mutación (`IntegracionCsvTest`)
+
+| Variante | Tests ejecutados | Pasan | Fallan | Resultado sobre el mutante |
+| --- | --- | --- | --- | --- |
+| **Original** (`DANADO \|\| PRESTADO`) | 2 | 2 | 0 | Suite base en verde |
+| **Mutante** (`DANADO && PRESTADO`) | 2 | 1 | 1 | **Mutante muerto** (detectado por `operacionRechazadaNoAlteraEstadoNiArchivoCsv`) |
+
+#### Tabla 2 — Detalle de detección del mutante
+
+| Mutante | Caso / Entrada | Contrato esperado | Resultado Original | Resultado Mutante | Veredicto (C/F) |
+| --- | --- | --- | --- | --- | --- |
+| `PartidaService.iniciarPartida`: `\|\|` → `&&` | `operacionRechazadaNoAlteraEstadoNiArchivoCsv`: Juego #1 en estado `Dañado`, `iniciarPartida(1, min)` | Debe lanzar `ValidacionException` y dejar `partidas.csv` sin cambios | Lanza `ValidacionException`; CSV intacto (`PASS`) | No lanza `ValidacionException` porque `DANADO && PRESTADO` es siempre `false` (`FAIL`) | F *(mutante muerto)* |
+| `PartidaService.iniciarPartida`: `\|\|` → `&&` | `operacionValidaIntegraServicioCsvEHistorial`: Juego #1 `Disponible`, `iniciarPartida` → `terminarPartida` | Debe iniciar, terminar y persistir `"Lucía"` en CSV | Persiste correctamente (`PASS`) | Persiste correctamente (`PASS`, no ejercita la guarda mutada) | C |
+
 ## 6. Subir los cambios
 
 ```bash
