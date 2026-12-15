@@ -210,7 +210,7 @@ class CajaNegraYEstadosTest {
 }
 ```
 
-*(Incluye 5 métodos `@Test`: particiones/límites de valoración 1-5, límites de participantes, tabla de decisión de `iniciarPartida`, catálogo desconocido / datos obligatorios ausentes, y transiciones permitidas/prohibidas de `Partida`.)*
+*(Incluye 6 métodos `@Test`: particiones/límites válidos de valoración 1-5, límites inválidos de valoración, límites de participantes, tabla de decisión de `iniciarPartida`, catálogo desconocido / datos obligatorios ausentes, y transiciones permitidas/prohibidas de `Partida`.)*
 
 ## 3. Ejecutar tus pruebas
 
@@ -246,7 +246,8 @@ cd ..
 | **TD-03** | `Disponible` (Juego #2) | No (Juego #1 sí tiene) | `minJugadores` | Sí | Sí | Sí | Crea partida en `EN_JUEGO` en paralelo | Creada partida #2 en `EN_JUEGO` | C |
 | **TD-04** | `Dañado` (Juego #3) | No | `minJugadores` | No | Sí | Sí | Lanza `ValidacionException` | Lanza `ValidacionException` | C |
 | **TD-05** | `Prestado` (Juego #4) | No | `minJugadores` | No | Sí | Sí | Lanza `ValidacionException` | Lanza `ValidacionException` | C |
-| **TD-06** | `Disponible` (Juego #1) | No | `min - 1` / `max + 1` | Sí | Sí | No | Lanza `ValidacionException` | Lanza `ValidacionException` | C |
+| **TD-06** | `Disponible` (Juego #1) | No | `min - 1` | Sí | Sí | No | Lanza `ValidacionException` | Lanza `ValidacionException` | C |
+| **TD-07** | `Disponible` (Juego #1) | No | `max + 1` | Sí | Sí | No | Lanza `ValidacionException` | Lanza `ValidacionException` | C |
 
 #### Tabla 2 — Valores límite y particiones (Valoración 1–5 y Participantes)
 
@@ -272,6 +273,16 @@ cd ..
 | **TE-03** | `EN_JUEGO` | `terminarPartida(id, "Ana", INDIVIDUAL)` | Pasa a `TERMINADO`, `tuvoGanador() == true`, `"Ana"` | `TERMINADO`, `"Ana"` | C |
 | **TE-04** | `TERMINADO` | `terminarPartida(id, "Luis", EQUIPO)` | Rechazado (`ValidacionException`) | Lanza `ValidacionException` | C |
 | **TE-05** | `TERMINADO` | `iniciarPartida(1, min)` → `terminarPartidaSinGanador(id)` | Permite nueva partida y pasa a `TERMINADO` con `ganador == null` | `TERMINADO`, `ganador == null` | C |
+
+#### Tabla 4 — Catálogo desconocido y datos obligatorios ausentes
+
+| ID | Caso / Entrada | Condición evaluada | Esperado | Observado | Veredicto (C/F) |
+| --- | --- | --- | --- | --- | --- |
+| **CD-01** | `catalogoService.obtenerPorId(9999)` | ID de juego inexistente en catálogo | Lanza `JuegoNoEncontradoException` | Lanza `JuegoNoEncontradoException` | C |
+| **CD-02** | `partidaService.iniciarPartida(9999, 2)` | Iniciar partida con juego inexistente | Lanza `JuegoNoEncontradoException` | Lanza `JuegoNoEncontradoException` | C |
+| **CD-03** | `new Juego(1, "   ", "Devir", 2020, 2, 4, 30, 60, EstadoJuego.DISPONIBLE, null)` | Título obligatorio en blanco | Lanza `ValidacionException` | Lanza `ValidacionException` | C |
+| **CD-04** | `new Partida(1, 1, 2, null, null, null, EstadoPartida.EN_JUEGO)` | Fecha de partida nula (`null`) | Lanza `ValidacionException` | Lanza `ValidacionException` | C |
+| **CD-05** | `new Partida(1, 1, 2, "Ana", null, LocalDate.now(), EstadoPartida.TERMINADO)` | Ganador informado sin `TipoGanador` | Lanza `ValidacionException` | Lanza `ValidacionException` | C |
 
 ## 5. Subir los cambios
 
